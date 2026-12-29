@@ -1,0 +1,196 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  VENDOR
+}
+
+enum VerificationStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum AccountStatus {
+  ACTIVE
+  INACTIVE
+  SUSPENDED
+}
+
+enum Availability {
+  ONLINE
+  OFFLINE
+}
+
+enum VehicleType {
+  CAR
+  MOTORCYCLE
+  VAN
+  SUV
+  LIGHT_TRUCK
+}
+
+enum ServiceType {
+  TOWING
+  BATTERY
+  TYRE
+  FUEL
+  LOCKOUT
+  MECHANICAL
+  UNKNOWN
+}
+
+enum BookingStatus {
+  REQUESTED
+  CONFIRMED
+  CANCELLED
+}
+
+enum EvidenceType {
+  IDENTITY
+  BUSINESS_REGISTRATION
+}
+
+model User {
+  id           String       @id @default(uuid()) @db.Uuid
+  name         String
+  email        String       @unique
+  passwordHash String
+  role         Role
+  status       AccountStatus @default(ACTIVE)
+  vendor       Vendor?
+  sessions     Session[]
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+}
+
+model Session {
+  id        String   @id @default(uuid()) @db.Uuid
+  tokenHash String   @unique
+  userId    String   @db.Uuid
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  @@index([userId, expiresAt])
+}
+
+model Vendor {
+  id              String             @id @default(uuid()) @db.Uuid
+  ownerId         String             @unique @db.Uuid
+  owner           User               @relation(fields: [ownerId], references: [id])
+  name            String
+  registrationNo  String             @unique
+  phone           String
+  address         String
+  verification    VerificationStatus @default(PENDING)
+  accountStatus   AccountStatus      @default(INACTIVE)
+  reviewNote      String?
+  reviewedAt      DateTime?
+  reviewedBy      String?            @db.Uuid
+  isDemo          Boolean            @default(false)
+  branches        Branch[]
+  evidence        Evidence[]
+  createdAt       DateTime           @default(now())
+  updatedAt       DateTime           @updatedAt
+  @@index([verification, accountStatus])
+}
+
+model Branch {
+  id           String       @id @default(uuid()) @db.Uuid
+  vendorId     String       @db.Uuid
+  vendor       Vendor       @relation(fields: [vendorId], references: [id])
+  name         String
+  address      String
+  latitude     Float
+  longitude    Float
+  location     Unsupported("geography(Point,4326)")?
+  coverageKm   Float
+  approved     Boolean      @default(false)
+  availability Availability @default(OFFLINE)
+  capacity     Int          @default(1)
+  reserved     Int          @default(0)
+  offerings    Offering[]
+  bookings     Booking[]
+  createdAt    DateTime     @default(now())
+  @@index([vendorId])
+}
+
+model Offering {
+  id           String       @id @default(uuid()) @db.Uuid
+  branchId     String       @db.Uuid
+  branch       Branch       @relation(fields: [branchId], references: [id], onDelete: Cascade)
+  service      ServiceType
+  vehicleTypes VehicleType[]
+  enabled      Boolean      @default(true)
+  @@unique([branchId, service])
+}
+
+model Evidence {
+  id           String       @id @default(uuid()) @db.Uuid
+  vendorId     String       @db.Uuid
+  vendor       Vendor       @relation(fields: [vendorId], references: [id])
+  type         EvidenceType
+  storageKey   String       @unique
+  originalName String
+  mimeType     String
+  size         Int
+  createdAt    DateTime     @default(now())
+  @@unique([vendorId, type])
+}
+
+model Booking {
+  id              String        @id @default(uuid()) @db.Uuid
+  reference       String        @unique
+  guestTokenHash  String        @unique
+  guestExpiresAt  DateTime
+  requestHash     String
+  name            String
+  phone           String
+  vehicleType     VehicleType
+  service         ServiceType
+  registrationNo  String?
+  description     String?
+  latitude        Float
+  longitude       Float
+  landmark        String?
+  branchId        String?       @db.Uuid
+  branch          Branch?       @relation(fields: [branchId], references: [id])
+  status          BookingStatus @default(REQUESTED)
+  termsVersion    String
+  confirmedAt     DateTime?
+  cancelledAt     DateTime?
+  events          BookingEvent[]
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  @@index([status, createdAt])
+  @@index([branchId, status])
+}
+
+model BookingEvent {
+  id          String         @id @default(uuid()) @db.Uuid
+  bookingId   String         @db.Uuid
+  booking     Booking        @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  status      BookingStatus
+  actorId     String?        @db.Uuid
+  note        String
+  createdAt   DateTime       @default(now())
+  @@index([bookingId, createdAt])
+}
+
+model AuditLog {
+  id         String   @id @default(uuid()) @db.Uuid
+  actorId    String?  @db.Uuid
+  action     String
+  entityType String
+  entityId   String   @db.Uuid
+  details    Json
+  createdAt  DateTime @default(now())
+  @@index([entityType, entityId, createdAt])
+}

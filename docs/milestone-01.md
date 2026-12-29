@@ -1,0 +1,28 @@
+# Milestone 01 — working foundation
+
+Version 0.1.0, 30 December 2026. Based on the approved Sessions 01–08 and REQ-01 SRS v0.1 draft. This is an early implementation slice, not a replacement for the requirements baseline. The supervisor clarification register still governs unresolved scope.
+
+| Requirement family                                                                                                                            | This milestone                                                                                                                               | Remaining                                                                                                             |
+| --------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| FR-IAM                                                                                                                                        | Session authentication, admin/vendor roles, guest keys                                                                                       | Customer accounts, recovery, contact verification, admin MFA, staff permissions and guest revocation                  |
+| FR-CUS                                                                                                                                        | Public access, minimal guest request, key-based tracking                                                                                     | Contact OTP, optional profiles, guest linking                                                                         |
+| FR-VND / FR-VRF                                                                                                                               | Public business registration, normalized duplicate check, two private evidence types, manual outcomes, gating                                | Recipient-bound invitations, evidence policy, independent authenticity checks, resubmission, re-verification          |
+| FR-ORG / FR-SVC                                                                                                                               | One base per registration, service offerings, vehicle compatibility                                                                          | Branch lifecycle, staff, vehicles, technicians, service-specific policy                                               |
+| FR-AVL / FR-GEO / FR-MAT                                                                                                                      | Manual online state, capacity, GPS/manual coordinates, indexed coverage, nearest/A–Z                                                         | Schedules, coverage shape, routing, technician location, review ranking, availability exceptions                      |
+| FR-BKG / FR-ADM                                                                                                                               | Guest request, explicit location and request consent, stable reference, idempotency, review, confirmation, cancellation, status/date filters | Scheduled booking, full state machine, reassignment, dispatch, quotes, administrator overrides and exception handling |
+| FR-AUD / FR-PRV                                                                                                                               | Selected audit records, ownership checks, restricted vendor views                                                                            | Full audit policy, notification/event outbox, retention/rights, monitoring and incident response                      |
+| FR-DSP / FR-TRK / FR-QTN / FR-INV / FR-PAY / FR-COM / FR-STL / FR-RFD / FR-REV / FR-NTF / FR-MSG / FR-SAF / FR-SUP / FR-RPT / FR-CFG / FR-RCV | Not yet complete; no live payment or dispatch                                                                                                | Implement in successive vertical slices after core flow verification                                                  |
+
+Initial project design tokens: Deep Navy #183449, Slate #425267, Teal #237C80, Signal Orange #F26A21, Mist Grey #E8EDF2, White #FFFFFF. The working title **Roadside Assist** is provisional.
+
+A target of roughly 10–15% was set for the presentation; no exact completion percentage is claimed against 188 formal requirements. The first milestone spans parts of several requirements domains. Update the master traceability workbook after accepting the milestone; never mark entire requirements complete merely from a scaffold or partial implementation.
+
+## Next implementation order
+
+1. Native PostgreSQL development verification and presentation feedback; resolve supervisor clarifications.
+2. Invitations, customer verification/recovery, vendor re-verification, document replacement and branch/staff RBAC.
+3. Booking/dispatch, technician assignment, schedule-aware capacity, customer-approved quotations and service progress.
+4. Server-side money/commission calculations, sandbox payments, cash commission and settlement/reversal ledgers.
+5. Reviews, communications, complaints, admin operations, security and operational readiness.
+
+For each milestone, keep identifiers from the requirements package, write migrations rather than resetting the database, and add acceptance coverage for both valid and invalid paths.
