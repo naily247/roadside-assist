@@ -111,7 +111,7 @@ Seeded providers use synthetic approvals to make demo matching immediately avail
 - Search with PostgreSQL/PostGIS geographic coverage, service/vehicle eligibility and actual base availability/capacity; nearest/default and alphabetical sorting.
 - Public vendor registration and role-protected workspace, duplicate normalized registration prevention, private evidence uploads/downloads and manual review.
 - Separate verification, account, branch approval and availability; provider must go online after review.
-- Administrator summary, provider decisions, active/inactive controls, booking list, date-range/status filters and explicit confirmation.
+- Administrator analytics, paginated provider directory with search and filters, private provider profiles, audited verification decisions and active/inactive/suspended account controls, booking list, date-range/status filters and explicit confirmation.
 - Private 256-bit guest access keys (only SHA-256 hash stored on server), stable reference, replay-safe submission using the same key, key-based tracking and pre-dispatch cancellation.
 - Transactional capacity reservation/release when administrator confirms/cancels and constraints protecting capacity.
 - Database-backed session cookies, bcrypt password hashing, role/resource checks, server input validation, same-origin write restriction, request throttling, structured errors and selected audit records.

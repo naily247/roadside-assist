@@ -1,8 +1,8 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { ClipboardCopy, RefreshCw, CheckCircle2, Clock3, XCircle } from 'lucide-react';
-import { api, message } from '../lib/api';
-import { type Booking, serviceName, vehicleName } from '../lib/types';
-import { Notice, PageTitle, Status } from '../components/ui';
+import { api, message } from '../../lib/api';
+import { type Booking, serviceName, vehicleName } from '../../lib/types';
+import { Notice, PageTitle, Status } from '../../components/ui';
 function saved() {
   try {
     const pending = sessionStorage.getItem('roadside.pendingKey');

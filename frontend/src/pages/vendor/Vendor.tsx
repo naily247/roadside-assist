@@ -1,8 +1,8 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Building2, FileCheck2, Power, RefreshCw, Upload, ClipboardList } from 'lucide-react';
-import { api, json, message } from '../lib/api';
-import { type Vendor, serviceName, vehicleName } from '../lib/types';
-import { Loading, Notice, PageTitle, Status } from '../components/ui';
+import { api, json, message } from '../../lib/api';
+import { type Vendor, serviceName, vehicleName } from '../../lib/types';
+import { Loading, Notice, PageTitle, Status } from '../../components/ui';
 type Job = {
   reference: string;
   service: string;

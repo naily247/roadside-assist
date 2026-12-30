@@ -19,9 +19,9 @@ import {
   Navigation,
   PhoneCall,
 } from 'lucide-react';
-import { MapPicker } from '../components/MapPicker';
-import { Notice, Loading } from '../components/ui';
-import { api, json, message, guestKey } from '../lib/api';
+import { MapPicker } from '../../components/MapPicker';
+import { Notice, Loading } from '../../components/ui';
+import { api, json, message, guestKey } from '../../lib/api';
 import {
   services,
   vehicles,
@@ -31,7 +31,7 @@ import {
   type Provider,
   type Booking,
   serviceName,
-} from '../lib/types';
+} from '../../lib/types';
 
 const icons = {
   TOWING: Truck,

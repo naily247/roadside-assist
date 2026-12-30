@@ -1,11 +1,11 @@
 import { Link, Navigate, Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout';
-import Home from './pages/Home';
-import Track from './pages/Track';
-import Login from './pages/Login';
-import Register from './pages/Register';
-import Vendor from './pages/Vendor';
-import Admin from './pages/Admin';
+import Home from './pages/customer/Home';
+import Track from './pages/customer/Track';
+import Login from './pages/auth/Login';
+import Register from './pages/vendor/Register';
+import Vendor from './pages/vendor/Vendor';
+import AdminWorkspace from './pages/admin/AdminWorkspace';
 import { useAuth } from './lib/auth';
 import { Loading } from './components/ui';
 import type { ReactNode } from 'react';
@@ -26,6 +26,7 @@ function Protected({ role, children }: { role: Role; children: ReactNode }) {
 export default function App() {
   return (
     <Routes>
+      <Route path="admin" element={<Protected role="ADMIN"><AdminWorkspace /></Protected>} />
       <Route element={<Layout />}>
         <Route index element={<Home />} />
         <Route path="track" element={<Track />} />
@@ -36,14 +37,6 @@ export default function App() {
           element={
             <Protected role="VENDOR">
               <Vendor />
-            </Protected>
-          }
-        />
-        <Route
-          path="admin"
-          element={
-            <Protected role="ADMIN">
-              <Admin />
             </Protected>
           }
         />

@@ -1,9 +1,9 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight, ShieldCheck } from 'lucide-react';
-import { api, json, message } from '../lib/api';
-import { services, vehicles, type Service, type Vehicle } from '../lib/types';
-import { Notice, PageTitle } from '../components/ui';
+import { api, json, message } from '../../lib/api';
+import { services, vehicles, type Service, type Vehicle } from '../../lib/types';
+import { Notice, PageTitle } from '../../components/ui';
 export default function Register() {
   const nav = useNavigate();
   const [selected, setSelected] = useState<Service[]>(['BATTERY']),

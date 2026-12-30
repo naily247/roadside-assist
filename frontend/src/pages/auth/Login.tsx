@@ -1,9 +1,9 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate, Navigate } from 'react-router-dom';
 import { ArrowRight, LockKeyhole } from 'lucide-react';
-import { useAuth } from '../lib/auth';
-import { message } from '../lib/api';
-import { Notice } from '../components/ui';
+import { useAuth } from '../../lib/auth';
+import { message } from '../../lib/api';
+import { Notice } from '../../components/ui';
 export default function Login() {
   const { user, login } = useAuth();
   const nav = useNavigate();

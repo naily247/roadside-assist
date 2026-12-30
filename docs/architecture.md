@@ -60,7 +60,8 @@ Guest submission idempotency is scoped to the 256-bit guest key, with a hash of 
 | GET    | /api/bookings/guest/:reference        | Matching guest key                       |
 | POST   | /api/bookings/guest/:reference/cancel | Matching guest key                       |
 | GET    | /api/admin/summary                    | Admin                                    |
-| GET    | /api/admin/vendors                    | Admin                                    |
+| GET    | /api/admin/vendors (search, filters, page) | Admin                                 |
+| GET    | /api/admin/vendors/:id (private profile) | Admin                                   |
 | POST   | /api/admin/vendors/:id/review         | Admin                                    |
 | PATCH  | /api/admin/vendors/:id/account        | Admin                                    |
 | GET    | /api/admin/bookings                   | Admin; status/from/to query              |
